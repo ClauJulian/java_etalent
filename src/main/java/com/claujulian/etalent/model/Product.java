@@ -1,55 +1,86 @@
 package com.claujulian.etalent.model;
+import java.math.BigDecimal;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class Product {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private String nombre;
-    private Integer stock;
-    private Double precio;
+    private String name;
+    private BigDecimal price;
+    private int stock;
 
-    public Product(){}
-    public Product(int id,String nombre, Integer stock,Double precio){
-        this.id = id;
-        this.nombre=nombre;
-        this.stock=stock;
-        this.precio=precio;
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+    public Product(String name, BigDecimal price, int stock, Category category) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+        this.category = category;
     }
 
-    public Integer getId() {
+    // Constructor vacío: lo necesita JPA para crear los objetos al leer la base
+    public Product() {
+    }
+
+    public int getId() {
         return id;
     }
-    public String getNombre() {
-        return nombre;
+
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public String getName() {
+        return name;
     }
 
-    public Integer getStock() {
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public int getStock() {
         return stock;
     }
 
-    public void setStock(Integer stock) {
+    public void setStock(int stock) {
         this.stock = stock;
     }
 
-    public Double getPrecio() {
-        return precio;
+    public Category getCategory() {
+        return category;
     }
 
-    public void setPrecio(Double precio) {
-        this.precio = precio;
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("---------------------------\n");
-        sb.append("Product: ");
-        sb.append("id=").append(id);
-        sb.append(", nombre=").append(nombre);
-        sb.append(", stock=").append(stock);
-        sb.append(", precio=").append(precio);
-        return sb.toString();
+        String nameCategory = (category != null) ? category.getName() : "sin categoría";
+        return "ID: " + id +
+                " | " + name +
+                " | $" + price +
+                " | Stock: " + stock +
+                " | Category: " + nameCategory;
     }
+
+   
 }
