@@ -29,8 +29,8 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage()); // 409
     }
 
-    @ExceptionHandler(PedidoNotFoundException.class)
-    public ResponseEntity<String> manejarPedidoNoEncontrado(PedidoNotFoundException e) {
+    @ExceptionHandler(OrderNotFoundException.class)
+    public ResponseEntity<String> manejarPedidoNoEncontrado(OrderNotFoundException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage()); // 404
     }
 }

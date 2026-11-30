@@ -15,7 +15,7 @@ public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private LocalDateTime fecha;
+    private LocalDateTime date;
     private BigDecimal total;
 
     
@@ -30,12 +30,12 @@ public class Order {
         this.id = id;
     }
 
-    public LocalDateTime getFecha() {
-        return fecha;
+    public LocalDateTime getDate() {
+        return date;
     }
 
-    public void setFecha(LocalDateTime fecha) {
-        this.fecha = fecha;
+    public void setFecha(LocalDateTime date) {
+        this.date = date;
     }
 
     public BigDecimal getTotal() {
