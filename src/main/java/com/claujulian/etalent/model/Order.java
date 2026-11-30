@@ -34,7 +34,7 @@ public class Order {
         return date;
     }
 
-    public void setFecha(LocalDateTime date) {
+    public void setDate(LocalDateTime date) {
         this.date = date;
     }
 

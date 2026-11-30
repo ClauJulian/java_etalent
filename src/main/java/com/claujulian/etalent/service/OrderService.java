@@ -68,7 +68,8 @@ public class OrderService {
 
 
         Order order = new Order();
-        order.setFecha(LocalDateTime.now());
+        order.setId(0);
+        order.setDate(LocalDateTime.now());
         order.setTotal(total);
         order = orderRepository.save(order);
 
