@@ -16,7 +16,7 @@ public interface ProductRepository extends JpaRepository<Product, Integer>{
     List<Product> findByCategoryName(String name);
 
     @Query("SELECT SUM(p.price * p.stock) FROM Product p")
-    BigDecimal inventarioValue();
+    BigDecimal inventoryValue();
 
     @Query("SELECT new com.claujulian.etalent.dto.ProductWithCategory(p.id, p.name, p.price, p.stock, c.name) "
             + "FROM Product p JOIN p.category c")

@@ -20,7 +20,7 @@ public class Validator {
         }
     }
 
-    public static void validarStock(int stock) {
+    public static void validateStock(int stock) {
         if (stock < 0) {
             throw new IllegalArgumentException("El stock no puede tener un valor negativo.");
         }
