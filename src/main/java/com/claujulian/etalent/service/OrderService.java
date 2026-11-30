@@ -27,11 +27,11 @@ public class OrderService {
     private final ProductService productService;
 
     public OrderService(OrderRepository orderRepository,OrderLineRepository orderLineRepository,
-    ProductService productService) {
+        ProductService productService) {
         this.orderRepository = orderRepository;
         this.orderLineRepository = orderLineRepository;
         this.productService = productService;
-    }
+        }
 
    
     public OrderResponse saveOrder(OrderRequest request) {
@@ -99,7 +99,7 @@ public class OrderService {
     }
 
 
-    public OrderResponse obtenerPorId(int id) {
+    public OrderResponse orderById(int id) {
         Optional<Order> result = orderRepository.findById(id);
         if (result.isEmpty()) {
             throw new OrderNotFoundException("No se encontro un pedido con el id " + id);
