@@ -67,8 +67,8 @@ public class ProductController {
         return ResponseEntity.ok(productService.productByName(name));
     }
 
-    // GET /productos/valor-inventario
-    @GetMapping("/value-inventory")
+    // GET /products/total_value
+    @GetMapping("/total_value")
     public ResponseEntity<BigDecimal> valueInventory() {
         return ResponseEntity.ok(productService.calculateInventoryValue());
     }

@@ -60,6 +60,7 @@ public class OrderService {
                 throw new InsufficientStockException("Stock insuficiente para el producto: " + p.getName()
                         );
             }
+            p.setStock(p.getStock()-item.getQuantity());
 
             products.add(p);
             
