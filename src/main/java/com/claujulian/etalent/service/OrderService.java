@@ -82,6 +82,7 @@ public class OrderService {
             line.setProduct(p);
             line.setQuantity(quantity);
             line.setPrice(p.getPrice());
+            line.setOrder(order);
             lines.add(orderLineRepository.save(line));
 
             productService.updateStock(p, quantity);
