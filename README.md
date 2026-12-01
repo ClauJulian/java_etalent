@@ -17,7 +17,7 @@
 
 El proyecto consiste en una API REST para administrar las operaciones principales de una tienda, permitiendo gestionar productos, categorías y órdenes (pedidos).
 
-Cada entidad cuenta con operaciones CRUD (*Create, Read, Update, Delete*), exponiendo sus funcionalidades mediante controladores REST que permiten interactuar con los recursos de la aplicación.
+Cada entidad contará con operaciones CRUD (*Create, Read, Update, Delete*), exponiendo sus funcionalidades mediante controladores REST que permiten interactuar con los recursos de la aplicación.
 
 El objetivo es proporcionar una solución organizada, escalable y mantenible para la gestión de información de un comercio, aplicando tecnologías ampliamente utilizadas en el desarrollo de aplicaciones empresariales.
 
@@ -42,19 +42,19 @@ Administración de las categorías que permiten organizar los productos.
 
 * Crear categorías.
 * Consultar todas las categorías.
-* Obtener una categoría por identificador.
-* Actualizar categorías existentes.
-* Eliminar categorías.
+* Obtener una categoría por identificador. [en proceso]
+* Actualizar categorías existentes. [en proceso]
+* Eliminar categorías. [en proceso]
 
 ### 🛍️ Órdenes (Pedidos)
 
 Gestión de las órdenes generadas en la tienda.
 
-* Registrar nuevas órdenes.
+* Registrar nuevas órdenes. 
 * Consultar las órdenes existentes.
-* Obtener el detalle de una orden.
-* Actualizar órdenes.
-* Eliminar órdenes.
+* Obtener el detalle de una orden. 
+* Actualizar órdenes. [en proceso]
+* Eliminar órdenes. [en proceso]
 
 Cada módulo dispone de su correspondiente controlador para exponer las operaciones disponibles a través de la API.
 
@@ -122,7 +122,7 @@ Ejemplo de configuración:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/etalent_db
-spring.datasource.username=root
+spring.datasource.username=TU_USERNAME
 spring.datasource.password=TU_PASSWORD
 
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
@@ -132,7 +132,6 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 ```
 
-> **Importante:** Reemplazar las credenciales por las correspondientes a la instalación local de MySQL. Para ambientes productivos se recomienda utilizar variables de entorno y una estrategia controlada de migraciones de base de datos.
 
 ### 3. Compilar el proyecto
 
@@ -218,8 +217,6 @@ Algunas funcionalidades que podrían incorporarse en futuras versiones:
 
 * Documentación interactiva mediante Swagger / OpenAPI.
 * Validaciones de datos mediante Bean Validation.
-* Manejo centralizado de excepciones.
-* Implementación de DTOs para solicitudes y respuestas.
 * Paginación y ordenamiento de resultados.
 * Autenticación y autorización mediante Spring Security.
 * Pruebas automatizadas de integración.
